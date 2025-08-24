@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio 3D | Alessandra</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Alessandra</h1>
+    <p>Desenvolvedora Front-End | Criadora de experiências visuais</p>
+    <button id="theme-toggle" aria-label="Alternar tema">🌙</button>
+  </header>
+
+  <main>
+    <h2 class="page-title">Meus Projetos</h2>
+
+    <div class="card-container">
+      <div class="card">
+        <div class="wrapper">
+          <img src="./Images/dark_rider-cover.jpg" class="cover-image" />
+        </div>
+        <img src="./Images/dark_rider-title.png" class="title" />
+        <img src="./Images/dark_rider-character.webp" class="character" />
+      </div>
+
+      <div class="card">
+        <div class="wrapper">
+          <img src="./Images/force_mage-cover.jpg" class="cover-image" />
+        </div>
+        <img src="./Images/force_mage-title.png" class="title" />
+        <img src="./Images/force_mage-character.webp" class="character" />
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Alessandra. Todos os direitos reservados.</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/alessandra-cardozo-dos-santos-pcd-634529158/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/alessandra-cardozo" target="_blank">GitHub</a>
+      <a href="https://www.instagram.com/alessandracardozodossantos/?next=%2F" target="_blank">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('light-theme');
+      toggle.textContent = body.classList.contains('light-theme') ? '🌞' : '🌙';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+:root {
+  --card-height: clamp(250px, 30vw, 300px);
+  --card-width: calc(var(--card-height) / 1.5);
+  --accent-color: #ff6f61;
+  --font-main: 'Orbitron', sans-serif;
+
+  /* Tema escuro */
+  --bg-gradient: linear-gradient(135deg, #1e1e2f, #2c2c3e);
+  --header-bg: #1a1a2e;
+  --text-color: white;
+  --subtext-color: #ccc;
+  --footer-color: #aaa;
+  --link-color: var(--accent-color);
+}
+
+/* Tema claro */
+body.light-theme {
+  --bg-gradient: linear-gradient(135deg, #f0f0f0, #ffffff);
+  --header-bg: #ffffff;
+  --text-color: #222;
+  --subtext-color: #555;
+  --footer-color: #666;
+  --link-color: #ff6f61;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  text-align: center;
+  padding: 40px 20px 20px;
+  background-color: var(--header-bg);
+  color: var(--accent-color);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.site-header p {
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: var(--subtext-color);
+  margin-top: 10px;
+}
+
+#theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--accent-color);
+  transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+.page-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+  margin: 40px 0 20px;
+  color: var(--accent-color);
+  text-shadow: 0 0 10px rgba(255, 111, 97, 0.5);
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 36px;
+  perspective: 2500px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.wrapper {
+  transition: all 0.5s;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card:hover .wrapper {
+  transform: perspective(900px) translateY(-5%) rotateX(25deg);
+  box-shadow: 0 30px 40px rgba(0, 0, 0, 0.6);
+}
+
+.wrapper::before,
+.wrapper::after {
+  content: "";
+  opacity: 0;
+  width: 100%;
+  height: 80px;
+  transition: all 0.5s;
+  position: absolute;
+  left: 0;
+}
+
+.wrapper::before {
+  top: 0;
+  height: 100%;
+  background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5) 68%, rgba(12, 13, 19) 97%);
+}
+
+.wrapper::after {
+  bottom: 0;
+  opacity: 1;
+  background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5) 68%, rgba(12, 13, 19) 97%);
+}
+
+.card:hover .wrapper::before,
+.card:hover .wrapper::after {
+  opacity: 1;
+}
+
+.card:hover .wrapper::after {
+  height: 120px;
+}
+
+.title,
+.character {
+  max-width: 100%;
+  height: auto;
+}
+
+.title {
+  transition: transform 0.5s;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.card:hover .title {
+  transform: translate3d(0%, -50px, 100px);
+}
+
+.character {
+  opacity: 0;
+  transition: all 0.5s;
+  position: absolute;
+  z-index: -1;
+}
+
+.card:hover .character {
+  opacity: 1;
+  transform: translate3d(0%, -30%, 100px);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: var(--header-bg);
+  color: var(--footer-color);
+  margin-top: 60px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-links a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 768px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .card {
+    width: 90vw;
+    height: auto;
+    padding: 0 20px;
+  }
+}
+
+/* Responsividade para tablets */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .card-container {
+    gap: 40px;
+  }
+
+  .card {
+    width: 40vw;
+    height: auto;
+  }
+}

@@ -1,0 +1,37 @@
+# Portfólio 3D | Alessandra
+
+Este é um portfólio interativo em 3D desenvolvido por **Alessandra Cardozo**, com foco em experiências visuais e projetos front-end. O site apresenta animações, responsividade e alternância entre modo claro e escuro.
+
+## ✨ Funcionalidades
+
+- 🎨 **Modo Claro/Escuro**: Alternância de tema com botão no topo da página.
+- 📱 **Design Responsivo**: Compatível com celulares, tablets e desktops.
+- 🖼️ **Cards Interativos em 3D**: Efeitos de perspectiva e hover para destacar projetos.
+- 🔗 **Links Sociais**: Acesso direto ao LinkedIn, GitHub e Instagram.
+
+## 🚀 Tecnologias Utilizadas
+
+- HTML5
+- CSS3
+- Google Fonts (Orbitron)
+- JavaScript (modo escuro/claro)
+
+## 📁 Estrutura de Arquivos
+
+├── index.html ├── style.css ├── Images/ │ ├── dark_rider-cover.jpg │ ├── dark_rider-title.png │ ├── dark_rider-character.webp │ ├── force_mage-cover.jpg │ ├── force_mage-title.png │ └── force_mage-character.webp
+
+
+## 📸 Prévia
+
+![Preview do Portfólio](link-da-imagem-ou-gif-aqui)
+
+## 🧠 Autora
+
+**Alessandra Cardozo dos Santos**  
+Desenvolvedora Front-End | Criadora de experiências visuais  
+[LinkedIn](https://www.linkedin.com/in/alessandra-cardozo-dos-santos-pcd-634529158/) • [GitHub](https://github.com/alessandra-cardozo) • [Instagram](https://www.instagram.com/alessandracardozodossantos)
+
+---
+
+## 📌 Licença
+
